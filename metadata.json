@@ -1,0 +1,6 @@
+{
+  "name": "ClickTrace — Ad Attribution & URL Inspector",
+  "description": "Developer console for decoding ad-click tracking URLs, editing attribution query parameters, tracing HTTP redirect chains, and inspecting campaign landing responses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

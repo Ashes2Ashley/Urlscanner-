@@ -1,0 +1,123 @@
+import type { FeatureEntry } from '../types/inspector';
+
+export const FEATURE_CATALOG: FeatureEntry[] = [
+  // Category 1: URL Parsing & Decoding (10)
+  { number: 1, id: 'f001', category: 'URL Parsing & Decoding', title: 'Protocol Scheme Validation', description: 'Verifies HTTP/HTTPS syntax and flags unsupported schemes.', targetTab: 'parameters' },
+  { number: 2, id: 'f002', category: 'URL Parsing & Decoding', title: 'Host & Endpoint Path Extraction', description: 'Separates origin, hostname, pathname, and fragment hash.', targetTab: 'parameters' },
+  { number: 3, id: 'f003', category: 'URL Parsing & Decoding', title: 'Multi-Network Platform Detection', description: 'Auto-identifies TNK Factory, AppsFlyer, Adjust, Branch, and UTM URLs.', targetTab: 'parameters' },
+  { number: 4, id: 'f004', category: 'URL Parsing & Decoding', title: 'Query String Tokenization', description: 'Parses every query parameter while preserving duplicate key order.', targetTab: 'parameters' },
+  { number: 5, id: 'f005', category: 'URL Parsing & Decoding', title: 'UUIDv4 Placement Validation', description: 'Validates 36-character UUID formatting on placement IDs.', targetTab: 'parameters' },
+  { number: 6, id: 'f006', category: 'URL Parsing & Decoding', title: 'Numeric Campaign App ID Check', description: 'Validates numeric store/TNK campaign identifiers.', targetTab: 'parameters' },
+  { number: 7, id: 'f007', category: 'URL Parsing & Decoding', title: 'Compound Sub-ID Splitting', description: 'Splits pub_sub_id tokens like 72804_PL-2326 into Publisher + Placement.', targetTab: 'parameters' },
+  { number: 8, id: 'f008', category: 'URL Parsing & Decoding', title: 'Media User Prefix Extraction', description: 'Extracts media prefix and user hash from md_user_nm tokens.', targetTab: 'parameters' },
+  { number: 9, id: 'f009', category: 'URL Parsing & Decoding', title: 'Empty Parameter Counter', description: 'Counts and highlights parameters sent with blank values.', targetTab: 'parameters' },
+  { number: 10, id: 'f010', category: 'URL Parsing & Decoding', title: 'Real-Time Canonical Reconstruction', description: 'Rebuilds valid percent-encoded URLs as parameters change.', targetTab: 'parameters' },
+
+  // Category 2: TNK Factory Diagnostics (10)
+  { number: 11, id: 'f011', category: 'TNK Factory Diagnostics', title: 'TNK Offerwall Endpoint Detection', description: 'Recognizes api3.tnkfactory.com/tnk/ad.click.main endpoints.', targetTab: 'parameters' },
+  { number: 12, id: 'f012', category: 'TNK Factory Diagnostics', title: 'ADID Missing Attribution Alert', description: 'Warns when device adid is blank and click relies on user token.', targetTab: 'parameters' },
+  { number: 13, id: 'f013', category: 'TNK Factory Diagnostics', title: 'Korean Ended-Campaign Classifier', description: 'Detects "현재 종료된 캠페인입니다" in HTTP 200 fallback HTML.', targetTab: 'response' },
+  { number: 14, id: 'f014', category: 'TNK Factory Diagnostics', title: 'No-Such-Page Fallback Detection', description: 'Flags inactive offer pages returning 200 OK instead of 302 store redirect.', targetTab: 'response' },
+  { number: 15, id: 'f015', category: 'TNK Factory Diagnostics', title: 'tnkscheme:// URI Extractor', description: 'Extracts tnkscheme://close_view WebView close handlers.', targetTab: 'response' },
+  { number: 16, id: 'f016', category: 'TNK Factory Diagnostics', title: 'Coldcase Asset Preview', description: 'Safely previews TNK CDN fallback artwork with error resilience.', targetTab: 'response' },
+  { number: 17, id: 'f017', category: 'TNK Factory Diagnostics', title: 'TNK Sidebar Glossary', description: 'Provides quick inline definitions for pid, md_user_nm, adid, app_id.', targetTab: 'parameters' },
+  { number: 18, id: 'f018', category: 'TNK Factory Diagnostics', title: 'Reward Postback Integrity Check', description: 'Verifies md_user_nm presence needed to credit offerwall users.', targetTab: 'audit' },
+  { number: 19, id: 'f019', category: 'TNK Factory Diagnostics', title: 'Sample ADID UUID Auto-Fill', description: 'One-click remediation populates a valid test UUID into empty adid.', targetTab: 'audit' },
+  { number: 20, id: 'f020', category: 'TNK Factory Diagnostics', title: 'TNK One-Click Preset Loader', description: 'Restores the reference TNK Factory campaign link anytime.', targetTab: 'parameters' },
+
+  // Category 3: Parameter Builder (10)
+  { number: 21, id: 'f021', category: 'Parameter Builder', title: 'Inline Parameter Key Editor', description: 'Rename any query parameter key live in the table.', targetTab: 'parameters' },
+  { number: 22, id: 'f022', category: 'Parameter Builder', title: 'Inline Parameter Value Editor', description: 'Modify query parameter values with instant URL rebuild.', targetTab: 'parameters' },
+  { number: 23, id: 'f023', category: 'Parameter Builder', title: 'Per-Parameter Toggle Checkbox', description: 'Temporarily exclude parameters from the active URL without deleting.', targetTab: 'parameters' },
+  { number: 24, id: 'f024', category: 'Parameter Builder', title: 'Add Custom Query Parameter', description: 'Append arbitrary key-value pairs with validation.', targetTab: 'parameters' },
+  { number: 25, id: 'f025', category: 'Parameter Builder', title: 'Remove Single Parameter', description: 'Delete individual query parameters cleanly.', targetTab: 'parameters' },
+  { number: 26, id: 'f026', category: 'Parameter Builder', title: 'Live Parameter Search Filter', description: 'Filter parameters by key, value, or semantic role.', targetTab: 'parameters' },
+  { number: 27, id: 'f027', category: 'Parameter Builder', title: 'Category Segmented Filter', description: 'Filter by Campaign, Identity, Publisher, Attribution, or Custom.', targetTab: 'parameters' },
+  { number: 28, id: 'f028', category: 'Parameter Builder', title: 'One-Click Copy Rebuilt URL', description: 'Copies the normalized canonical tracking URL to clipboard.', targetTab: 'parameters' },
+  { number: 29, id: 'f029', category: 'Parameter Builder', title: 'Alphabetical Parameter Sorter', description: 'One-click deterministic sorting of query keys for cache consistency.', targetTab: 'audit' },
+  { number: 30, id: 'f030', category: 'Parameter Builder', title: 'Sync Modified Parameters to Input', description: 'Applies toggled parameter overrides back into the primary URL bar.', targetTab: 'parameters' },
+
+  // Category 4: Security & Privacy Audit (10)
+  { number: 31, id: 'f031', category: 'Security & Privacy Audit', title: 'HTTPS Transport Enforcement', description: 'Flags insecure http:// links and offers 1-click HTTPS upgrade.', targetTab: 'audit' },
+  { number: 32, id: 'f032', category: 'Security & Privacy Audit', title: 'PII Email Leakage Scanner', description: 'Detects raw email addresses exposed inside query string values.', targetTab: 'audit' },
+  { number: 33, id: 'f033', category: 'Security & Privacy Audit', title: 'PII Phone Number Scanner', description: 'Flags unhashed phone-like digit sequences in URL parameters.', targetTab: 'audit' },
+  { number: 34, id: 'f034', category: 'Security & Privacy Audit', title: 'One-Click PII Stripper', description: 'Removes sensitive parameters containing detected PII.', targetTab: 'audit' },
+  { number: 35, id: 'f035', category: 'Security & Privacy Audit', title: 'SSRF Private Network Guard', description: 'Server-side blocker rejects localhost, 127.0.0.1, and RFC1918 IPs.', targetTab: 'audit' },
+  { number: 36, id: 'f036', category: 'Security & Privacy Audit', title: 'URL Length Budget Check', description: 'Warns when tracking URL exceeds 2,048 characters (browser/SDK limit).', targetTab: 'audit' },
+  { number: 37, id: 'f037', category: 'Security & Privacy Audit', title: 'Duplicate Query Key Detector', description: 'Identifies repeated keys that may overwrite server-side parsing.', targetTab: 'audit' },
+  { number: 38, id: 'f038', category: 'Security & Privacy Audit', title: 'Unresolved Macro Placeholder Check', description: 'Detects literal {macro} or {{macro}} tokens left unreplaced.', targetTab: 'audit' },
+  { number: 39, id: 'f039', category: 'Security & Privacy Audit', title: 'Empty Value Hygiene Cleanup', description: 'Strips all zero-length parameter values in a single click.', targetTab: 'audit' },
+  { number: 40, id: 'f040', category: 'Security & Privacy Audit', title: 'Audit Severity Filter', description: 'Filter audit findings by All, Failed, Warnings, or Passed.', targetTab: 'audit' },
+
+  // Category 5: Redirect & HTTP Tracer (10)
+  { number: 41, id: 'f041', category: 'Redirect & HTTP Tracer', title: 'Manual Hop-by-Hop Tracer', description: 'Follows redirects step-by-step up to 10 hops without blind auto-follow.', targetTab: 'redirects' },
+  { number: 42, id: 'f042', category: 'Redirect & HTTP Tracer', title: 'Per-Hop Latency Profiler', description: 'Measures millisecond execution time for every individual hop.', targetTab: 'redirects' },
+  { number: 43, id: 'f043', category: 'Redirect & HTTP Tracer', title: 'Total Redirect Chain Timing', description: 'Aggregates end-to-end resolution time across all hops.', targetTab: 'redirects' },
+  { number: 44, id: 'f044', category: 'Redirect & HTTP Tracer', title: 'Location Header Inspector', description: 'Displays exact Location target URLs on 301/302/307/308 responses.', targetTab: 'redirects' },
+  { number: 45, id: 'f045', category: 'Redirect & HTTP Tracer', title: 'Full Response Header Matrix', description: 'Tabulates every HTTP response header returned at each hop.', targetTab: 'redirects' },
+  { number: 46, id: 'f046', category: 'Redirect & HTTP Tracer', title: 'Reason Phrase Normalization', description: 'Maps numeric status texts to standard HTTP reason phrases.', targetTab: 'redirects' },
+  { number: 47, id: 'f047', category: 'Redirect & HTTP Tracer', title: 'Non-HTTP Redirect Terminator', description: 'Safely halts trace when Location points to market:// or custom schemes.', targetTab: 'redirects' },
+  { number: 48, id: 'f048', category: 'Redirect & HTTP Tracer', title: 'Hop Count SLA Check', description: 'Verifies redirect chains remain within <= 4 hops for low drop-off.', targetTab: 'audit' },
+  { number: 49, id: 'f049', category: 'Redirect & HTTP Tracer', title: '8-Second Upstream Timeout Guard', description: 'Prevents stalled ad servers from hanging the trace request.', targetTab: 'redirects' },
+  { number: 50, id: 'f050', category: 'Redirect & HTTP Tracer', title: 'Recent Trace History Persistence', description: 'Saves probed URLs, status codes, and timestamps in localStorage.', targetTab: 'redirects' },
+
+  // Category 6: Payload & Deep-Link Extraction (10)
+  { number: 51, id: 'f051', category: 'Payload & Deep-Link Extraction', title: 'HTML Title Tag Extractor', description: 'Extracts document title from HTML landing responses.', targetTab: 'response' },
+  { number: 52, id: 'f052', category: 'Payload & Deep-Link Extraction', title: 'Paragraph & Heading Copy Extractor', description: 'Pulls clean user-facing text blocks from markup.', targetTab: 'response' },
+  { number: 53, id: 'f053', category: 'Payload & Deep-Link Extraction', title: 'Custom URI Scheme Scanner', description: 'Finds non-HTTP schemes like tnkscheme://, intent://, or market://.', targetTab: 'response' },
+  { number: 54, id: 'f054', category: 'Payload & Deep-Link Extraction', title: 'JavaScript Trigger Context', description: 'Shows surrounding JS/anchor context where deep links are invoked.', targetTab: 'response' },
+  { number: 55, id: 'f055', category: 'Payload & Deep-Link Extraction', title: 'Outbound Anchor Link Extractor', description: 'Lists external HTTP/HTTPS links embedded in HTML responses.', targetTab: 'response' },
+  { number: 56, id: 'f056', category: 'Payload & Deep-Link Extraction', title: 'Image Asset Inventory', description: 'Extracts referenced image URLs with referrerPolicy protection.', targetTab: 'response' },
+  { number: 57, id: 'f057', category: 'Payload & Deep-Link Extraction', title: 'Zero-Broken-Image Fallback', description: 'Renders clean vector placeholder if external CDN images fail.', targetTab: 'response' },
+  { number: 58, id: 'f058', category: 'Payload & Deep-Link Extraction', title: 'JSON Attribution Response Mode', description: 'Identifies JSON API responses from measurement servers.', targetTab: 'response' },
+  { number: 59, id: 'f059', category: 'Payload & Deep-Link Extraction', title: 'Raw Body Payload Viewer', description: 'Inspects up to 64 KB of raw HTML or JSON safely without script execution.', targetTab: 'response' },
+  { number: 60, id: 'f060', category: 'Payload & Deep-Link Extraction', title: 'Response Content-Type Readout', description: 'Displays MIME type and charset returned by the final endpoint.', targetTab: 'response' },
+
+  // Category 7: 100+ Parameter Catalog (10)
+  { number: 61, id: 'f061', category: '100+ Parameter Catalog', title: '101 Ad-Tech Parameter Dictionary', description: 'Browse over 100 standardized attribution keys across 10 networks.', targetTab: 'catalog' },
+  { number: 62, id: 'f062', category: '100+ Parameter Catalog', title: 'TNK Factory Parameter Reference', description: '10 specialized TNK offerwall and postback parameters.', targetTab: 'catalog' },
+  { number: 63, id: 'f063', category: '100+ Parameter Catalog', title: 'AppsFlyer OneLink Reference', description: '12 OneLink deep-link, lookback, and cost parameters.', targetTab: 'catalog' },
+  { number: 64, id: 'f064', category: '100+ Parameter Catalog', title: 'Adjust Tracker Reference', description: '10 Adjust hierarchy, device ID, and S2S callback keys.', targetTab: 'catalog' },
+  { number: 65, id: 'f065', category: '100+ Parameter Catalog', title: 'Branch Quick Link Reference', description: '10 Branch routing, fallback, and OpenGraph parameters.', targetTab: 'catalog' },
+  { number: 66, id: 'f066', category: '100+ Parameter Catalog', title: 'Singular & Kochava Keys', description: '20 enterprise MMP tracking and fraud-prevention parameters.', targetTab: 'catalog' },
+  { number: 67, id: 'f067', category: '100+ Parameter Catalog', title: 'Google / UTM / Meta / TikTok Keys', description: '29 cross-channel paid media click IDs and dynamic macros.', targetTab: 'catalog' },
+  { number: 68, id: 'f068', category: '100+ Parameter Catalog', title: 'SKAdNetwork & Privacy Signals', description: '10 Apple SKAN 4.0, ATT, GDPR TCF, and CCPA keys.', targetTab: 'catalog' },
+  { number: 69, id: 'f069', category: '100+ Parameter Catalog', title: 'One-Click Insert Sample Value', description: 'Injects any catalog parameter with realistic test data into active URL.', targetTab: 'catalog' },
+  { number: 70, id: 'f070', category: '100+ Parameter Catalog', title: 'One-Click Insert Macro Template', description: 'Injects any catalog parameter using network macro syntax ({gaid}, etc.).', targetTab: 'catalog' },
+
+  // Category 8: Batch Matrix & Export (10)
+  { number: 71, id: 'f071', category: 'Batch Matrix & Export', title: 'Multi-URL Bulk Parser', description: 'Paste up to 25 tracking URLs simultaneously for instant triage.', targetTab: 'batch' },
+  { number: 72, id: 'f072', category: 'Batch Matrix & Export', title: 'Batch Live HTTP Probing', description: 'Sequentially probes every valid URL in the batch via /api/inspect.', targetTab: 'batch' },
+  { number: 73, id: 'f073', category: 'Batch Matrix & Export', title: 'Sample Fleet Import', description: 'Loads all preset tracking endpoints into the batch queue in one click.', targetTab: 'batch' },
+  { number: 74, id: 'f074', category: 'Batch Matrix & Export', title: 'Per-Row Campaign State Matrix', description: 'Compares Active vs. Ended vs. Redirect status across rows.', targetTab: 'batch' },
+  { number: 75, id: 'f075', category: 'Batch Matrix & Export', title: 'Per-Row Hop & Latency Comparison', description: 'Compares redirect depth and response times side-by-side.', targetTab: 'batch' },
+  { number: 76, id: 'f076', category: 'Batch Matrix & Export', title: 'Open Any Batch Row in Inspector', description: 'Click Inspect on any batch row to load it into the main workspace.', targetTab: 'batch' },
+  { number: 77, id: 'f077', category: 'Batch Matrix & Export', title: 'RFC-4180 CSV Matrix Export', description: 'Downloads the full batch audit matrix as a clean .csv spreadsheet.', targetTab: 'batch' },
+  { number: 78, id: 'f078', category: 'Batch Matrix & Export', title: 'Structured JSON Report Export', description: 'Exports batch inspection metrics and final URLs as formatted JSON.', targetTab: 'batch' },
+  { number: 79, id: 'f079', category: 'Batch Matrix & Export', title: 'Invalid Syntax Row Isolation', description: 'Flags malformed URLs in the batch without aborting valid rows.', targetTab: 'batch' },
+  { number: 80, id: 'f080', category: 'Batch Matrix & Export', title: 'Batch Queue Clear & Reset', description: 'Clears previous batch results cleanly for a fresh run.', targetTab: 'batch' },
+
+  // Category 9: Device UA & Macro Tools (10)
+  { number: 81, id: 'f081', category: 'Device UA & Macro Tools', title: 'Android Chrome Mobile UA Simulator', description: 'Probes tracking links pretending to be Android 14 Chrome.', targetTab: 'toolkit' },
+  { number: 82, id: 'f082', category: 'Device UA & Macro Tools', title: 'iOS Safari Mobile UA Simulator', description: 'Probes links as iPhone iOS 18 Safari to test iOS store routing.', targetTab: 'toolkit' },
+  { number: 83, id: 'f083', category: 'Device UA & Macro Tools', title: 'KakaoTalk In-App WebView UA', description: 'Simulates Korean KAKAOTALK WebView traffic common for TNK links.', targetTab: 'toolkit' },
+  { number: 84, id: 'f084', category: 'Device UA & Macro Tools', title: 'Desktop Browser Fallback UA', description: 'Simulates Windows/macOS Chrome to verify desktop fallback pages.', targetTab: 'toolkit' },
+  { number: 85, id: 'f085', category: 'Device UA & Macro Tools', title: 'Crawler / Bot UA Simulator', description: 'Probes endpoints as a search/preview crawler to inspect OG tags.', targetTab: 'toolkit' },
+  { number: 86, id: 'f086', category: 'Device UA & Macro Tools', title: 'Unresolved Macro Scanner', description: 'Detects {macro}, {{macro}}, [MACRO], and __MACRO__ placeholders.', targetTab: 'toolkit' },
+  { number: 87, id: 'f087', category: 'Device UA & Macro Tools', title: 'One-Click Test Macro Resolver', description: 'Substitutes realistic test UUIDs, IDs, and timestamps for macros.', targetTab: 'toolkit' },
+  { number: 88, id: 'f088', category: 'Device UA & Macro Tools', title: 'URL-Encode / Decode Utility', description: 'Encodes or decodes nested percent-encoded redirect parameters.', targetTab: 'toolkit' },
+  { number: 89, id: 'f089', category: 'Device UA & Macro Tools', title: 'Base64 Token Decoder & Encoder', description: 'Decodes Base64/UTF-8 payloads embedded inside tracking tokens.', targetTab: 'toolkit' },
+  { number: 90, id: 'f090', category: 'Device UA & Macro Tools', title: 'Nested Redirect URL Extractor', description: 'Unwraps inner target URLs from wrapper redirect parameters.', targetTab: 'toolkit' },
+
+  // Category 10: Developer Snippets & Diff (10)
+  { number: 91, id: 'f091', category: 'Developer Snippets & Diff', title: 'cURL CLI Command Generator', description: 'Generates a ready-to-run curl -iL command with active User-Agent.', targetTab: 'toolkit' },
+  { number: 92, id: 'f092', category: 'Developer Snippets & Diff', title: 'Node.js Fetch Snippet Generator', description: 'Builds TypeScript/JS fetch code with manual redirect handling.', targetTab: 'toolkit' },
+  { number: 93, id: 'f093', category: 'Developer Snippets & Diff', title: 'Python Requests Snippet Generator', description: 'Builds Python requests.get() verification script.', targetTab: 'toolkit' },
+  { number: 94, id: 'f094', category: 'Developer Snippets & Diff', title: 'S2S Postback Test URL Builder', description: 'Synthesizes a sample server-to-server conversion postback URL.', targetTab: 'toolkit' },
+  { number: 95, id: 'f095', category: 'Developer Snippets & Diff', title: 'Snippet One-Click Clipboard Copy', description: 'Copies any generated code snippet with instant feedback.', targetTab: 'toolkit' },
+  { number: 96, id: 'f096', category: 'Developer Snippets & Diff', title: 'Original vs. Edited URL Diff', description: 'Compares baseline tracking URL against edited parameters.', targetTab: 'toolkit' },
+  { number: 97, id: 'f097', category: 'Developer Snippets & Diff', title: 'Added / Removed / Modified Badges', description: 'Clearly tags every parameter delta between two URL snapshots.', targetTab: 'toolkit' },
+  { number: 98, id: 'f098', category: 'Developer Snippets & Diff', title: 'Snapshot Baseline Capture', description: 'Locks any URL as the baseline reference for live diffing.', targetTab: 'toolkit' },
+  { number: 99, id: 'f099', category: 'Developer Snippets & Diff', title: 'UTM Stripper Hygiene Action', description: 'Removes utm_* analytics tags cleanly for canonical link comparison.', targetTab: 'audit' },
+  { number: 100, id: 'f100', category: 'Developer Snippets & Diff', title: 'Searchable 100-Capability Index', description: 'Browse, filter, and jump directly to every ClickTrace capability.', targetTab: 'features' },
+];
