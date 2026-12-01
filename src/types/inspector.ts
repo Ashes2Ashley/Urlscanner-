@@ -16,6 +16,7 @@ export type WorkspaceTab =
   | 'catalog'
   | 'batch'
   | 'toolkit'
+  | 'scraper'
   | 'features';
 
 export interface ParamEntry {

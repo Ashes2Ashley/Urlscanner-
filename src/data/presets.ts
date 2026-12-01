@@ -25,6 +25,27 @@ export const PRESET_TRACES: PresetTrace[] = [
     url: 'https://httpbin.org/redirect-to?url=https%3A%2F%2Fhttpbin.org%2Fget%3Futm_source%3Dnewsletter%26utm_medium%3Demail%26utm_campaign%3Dq4_audit',
     note: 'Live multi-hop 302 redirect test endpoint with UTM attribution tags.',
   },
+  {
+    id: 'domain-runehall',
+    title: 'runehall.com',
+    platform: 'HTTP Endpoint',
+    url: 'https://runehall.com',
+    note: 'Primary domain target for origin & HTML scraping.',
+  },
+  {
+    id: 'domain-rh420',
+    title: 'rh420.xyz',
+    platform: 'HTTP Endpoint',
+    url: 'https://rh420.xyz',
+    note: 'Secondary domain target for origin & HTML scraping.',
+  },
+  {
+    id: 'domain-thor',
+    title: 'thor.rh420.xyz',
+    platform: 'HTTP Endpoint',
+    url: 'https://thor.rh420.xyz',
+    note: 'Subdomain target for origin & HTML scraping.',
+  },
 ];
 
 export const FALLBACK_TNK_INSPECT_RESULT: InspectResult = {

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { AuditReportView } from './components/AuditReportView';
 import { BatchInspectorView } from './components/BatchInspectorView';
+import { DomainScraperView } from './components/DomainScraperView';
 import { FeaturesIndexView } from './components/FeaturesIndexView';
 import { ParamCatalogView } from './components/ParamCatalogView';
 import { ParametersTable } from './components/ParametersTable';
@@ -547,6 +548,7 @@ export default function App() {
                   ['audit', `Security & Audit (${auditReport.warnings + auditReport.failed})`],
                   ['catalog', '101 Parameter Catalog'],
                   ['batch', 'Batch Matrix'],
+                  ['scraper', 'Domain & Origin Scraper'],
                   ['toolkit', 'Toolkit & Snippets'],
                   ['features', '100 Features'],
                 ] as Array<[WorkspaceTab, string]>
@@ -601,6 +603,15 @@ export default function App() {
                 onInspectSingle={(singleUrl) => {
                   setActiveTab('parameters');
                   handleSelectUrl(singleUrl);
+                }}
+              />
+            )}
+
+            {activeTab === 'scraper' && (
+              <DomainScraperView
+                onSendToLinkInspector={(scrapedUrl) => {
+                  setActiveTab('parameters');
+                  handleSelectUrl(scrapedUrl);
                 }}
               />
             )}
